@@ -1,0 +1,135 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Ajova: salon, barber and studio in Syokimau</title>
+<meta name="claude:search" content="Website for Ajova, a purple-themed beauty salon, barber shop and nail and tattoo studio with three branches in Syokimau. Visitors pick a branch, see its services, send a booking by WhatsApp and get directions.">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=Montserrat:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;--a:#210D35;--l:#F0E7F7;--m:#BC95D1;--bg:#FCF9FE;--fg:#210D35;--card:#F0E7F7;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0);color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#160822;--fg:#F0E7F7;--card:#2C1544;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#160822;--fg:#F0E7F7;--card:#2C1544;color-scheme:dark}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--fg);font:15px/1.6 Montserrat,sans-serif}
+h1,h2,h3,.logo{font-family:'Cormorant Garamond',serif;font-weight:400;line-height:1.05}
+h1{font-size:clamp(3rem,8vw,6rem)}h2{font-size:clamp(2.4rem,5vw,3.6rem);margin-bottom:24px}h3{font-size:1.8rem}
+a{color:inherit}img{width:100%;height:100%;object-fit:cover;display:block}
+section,nav,footer{padding:64px max(20px,calc(50% - 560px))}
+.dark{background:#210D35;color:#F0E7F7}
+nav{display:flex;justify-content:space-between;align-items:center;padding-block:18px}
+.logo{font-size:2.2rem;letter-spacing:.04em;text-decoration:none}nav div a{margin-left:18px;text-decoration:none}
+@media(max-width:640px){nav div a:not(.btn){display:none}}
+.btn{display:inline-block;border:1px solid currentColor;padding:11px 20px;text-decoration:none;background:none;color:inherit;font:500 14px Montserrat,sans-serif;cursor:pointer}
+.fill{background:var(--m);border-color:var(--m);color:#210D35}
+.doors{display:flex;gap:8px;margin-top:40px;height:440px}
+.door{flex:1;position:relative;border:0;padding:0;cursor:pointer;overflow:hidden;background:#35204d;color:#fff;text-align:left;border-radius:200px 200px 0 0;transition:flex .4s;font:14px Montserrat,sans-serif}
+.door[aria-pressed=true]{flex:2.2;outline:3px solid var(--m)}
+.door img{position:absolute;inset:0}
+.door span{position:absolute;inset:auto 0 0;padding:60px 16px 16px;background:linear-gradient(transparent,#210D35 70%)}
+.door b{display:block;font:400 1.7rem/1.1 'Cormorant Garamond',serif}
+@media(max-width:640px){.doors{flex-direction:column;height:560px}.door{border-radius:16px}}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.svc{background:var(--card);padding:22px}.svc .p{height:180px;margin:-22px -22px 18px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0}
+.chip{border:1px solid var(--m);background:none;color:inherit;border-radius:30px;padding:7px 14px;font:13px Montserrat,sans-serif;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--m);color:#210D35}
+#tray{background:#210D35;color:#F0E7F7;padding:26px;margin-top:28px;display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+#tray .w{grid-column:1/-1}
+input,select{width:100%;padding:11px;font:14px Montserrat,sans-serif;border:1px solid var(--m);background:#F0E7F7;color:#210D35}
+.row{border-top:1px solid var(--m);padding:16px 0;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center}
+details{border-top:1px solid var(--m);padding:14px 0}summary{cursor:pointer;font-weight:500}
+:focus-visible{outline:3px solid var(--m);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+.banner{background:#BC95D1;color:#210D35;text-align:center;padding:10px 20px;font-weight:500}
+.chip,.btn,input,select{min-height:44px}
+.looks{display:grid;grid-auto-flow:column;grid-auto-columns:min(72%,260px);gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 4px 12px}
+.look{scroll-snap-align:start;border:0;background:var(--card);color:inherit;padding:0 0 14px;cursor:pointer;font:500 14px Montserrat,sans-serif}
+.look img{height:260px;margin-bottom:12px}.look[aria-pressed=true]{outline:3px solid var(--m);outline-offset:-3px}
+#bar{position:fixed;left:0;right:0;bottom:0;z-index:5;background:#210D35;color:#F0E7F7;border-top:1px solid #BC95D1;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px max(16px,calc(50% - 560px)) calc(10px + env(safe-area-inset-bottom,0px))}
+#bar[hidden]{display:none}footer{padding-bottom:140px!important}
+#tray,#services,#looks,#visit{scroll-margin-top:12px}
+.strip{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x proximity;padding:4px 4px 12px}
+.shot{flex:none;height:280px;border:0;padding:0;background:var(--card);cursor:pointer;scroll-snap-align:start}
+.shot img{width:auto;height:280px;min-width:100px;max-width:80vw;object-fit:cover;object-position:top}
+dialog{margin:auto;border:0;padding:12px;background:#210D35;color:#F0E7F7;width:min(94vw,900px);max-height:90vh}
+dialog img{height:auto;margin-top:10px}dialog::backdrop{background:#000c}
+.stamp{position:absolute;inset:0;display:grid;place-items:center;padding-bottom:50px;background:#BC95D1;color:#210D35;font:400 7rem 'Cormorant Garamond',serif}
+@media(max-width:640px){.stamp{place-items:center end;padding:0 32px 0 0;font-size:5rem}.door span{padding-top:30px}}
+h2,h3{text-wrap:balance}
+</style></head><body>
+<div class="banner">Grand opening. Step inside and discover Ajova.</div>
+<div class="dark">
+<nav><a class="logo" href="#top">AJOVA</a><div><a href="#services">Services</a><a href="#looks">Lookbook</a><a href="#gallery-all">Gallery</a><a href="#visit">Find us</a><a class="btn" href="#book">Book</a></div></nav>
+<section id="top" style="padding-top:30px">
+<h1>Beauty meets<br>self-expression.</h1>
+<p style="max-width:52ch;margin-top:16px">Three Ajova doors in Syokimau. Choose yours and we’ll show you what’s inside.</p>
+<div class="doors" id="doors"></div>
+</section></div>
+<section id="services"><h2 id="bname"></h2><p id="status" style="margin:-12px 0 22px"></p><p style="margin-bottom:18px">Tap services to add them to your visit.</p><div class="grid" id="list"></div>
+<div id="book"></div>
+<div id="tray">
+<h3 class="w">Your visit</h3><p class="w" id="picked" aria-live="polite"></p>
+<label>Name<input id="name" autocomplete="name"></label><label>Date<input id="date" type="date"></label><label>Time<select id="time"></select></label>
+<div class="w"><a class="btn fill" id="send" target="_blank" rel="noopener">Send booking on WhatsApp</a> <a class="btn" href="tel:0184604177">Call 0184604177</a><p id="err" role="alert" style="margin-top:8px"></p></div>
+</div></section>
+<section id="looks"><h2>Lookbook</h2><p style="margin-bottom:18px">Tap a style to attach it to your booking at Ajova Studio.</p><div class="looks" id="gallery"></div></section>
+<section class="dark"><div class="grid" style="align-items:center;gap:40px"><div style="max-height:420px;overflow:hidden"><img src="img/skin.jpg" alt="Woman with closed eyes touching her neck"></div>
+<div><h2>The art of feeling like you.</h2><p>Bring the nail set you’ve been saving, a tattoo idea you’re ready to talk through, or simply a little time for yourself.</p>
+<h3 style="margin-top:28px">The Ajova trio</h3><p>Mani, pedi and lash refill.</p><button class="btn fill" id="trio" style="margin-top:12px">Add the trio to my visit</button></div></div></section>
+<section><h2>Care continues at home</h2>
+<details open><summary>Nails</summary><p>Use cuticle oil and avoid using nails as tools.</p></details>
+<details><summary>Lashes</summary><p>Cleanse gently without pulling or rubbing.</p></details>
+<details><summary>Tattoos and piercings</summary><p>Follow your artist’s written instructions. If you’re concerned about healing, seek professional advice. Ask about age and ID requirements before booking a piercing.</p></details></section>
+<section id="gallery-all"><h2>Gallery</h2><p>Tap any piece to see it full size.</p><h3 style="margin:22px 0 10px">Posters and cards</h3><div class="strip"><button class="shot" aria-label="Open Ajova · Purple studio services · A2"><img loading="lazy" src="img/g26.jpg" alt="Ajova · Purple studio services · A2"></button><button class="shot" aria-label="Open Ajova · Reception standee"><img loading="lazy" src="img/g27.jpg" alt="Ajova · Reception standee"></button></div><h3 style="margin:22px 0 10px">Service booklet</h3><div class="strip"><button class="shot" aria-label="Open Ajova booklet · 01 · Cover"><img loading="lazy" src="img/g08.jpg" alt="Ajova booklet · 01 · Cover"></button><button class="shot" aria-label="Open Ajova booklet · 02 · Welcome"><img loading="lazy" src="img/g09.jpg" alt="Ajova booklet · 02 · Welcome"></button><button class="shot" aria-label="Open Ajova booklet · 03 · Nails & extensions"><img loading="lazy" src="img/g10.jpg" alt="Ajova booklet · 03 · Nails & extensions"></button><button class="shot" aria-label="Open Ajova booklet · 04 · Lashes & brows"><img loading="lazy" src="img/g11.jpg" alt="Ajova booklet · 04 · Lashes & brows"></button><button class="shot" aria-label="Open Ajova booklet · 05 · Skin & body art"><img loading="lazy" src="img/g12.jpg" alt="Ajova booklet · 05 · Skin & body art"></button><button class="shot" aria-label="Open Ajova booklet · 06 · Piercings & dreadlocks"><img loading="lazy" src="img/g13.jpg" alt="Ajova booklet · 06 · Piercings & dreadlocks"></button><button class="shot" aria-label="Open Ajova booklet · 07 · Pairings & aftercare"><img loading="lazy" src="img/g14.jpg" alt="Ajova booklet · 07 · Pairings & aftercare"></button><button class="shot" aria-label="Open Ajova booklet · 08 · Visit & booking"><img loading="lazy" src="img/g15.jpg" alt="Ajova booklet · 08 · Visit & booking"></button></div><h3 style="margin:22px 0 10px">Social posts</h3><div class="strip"><button class="shot" aria-label="Open Ajova carousel · 1 · Cover"><img loading="lazy" src="img/g16.jpg" alt="Ajova carousel · 1 · Cover"></button><button class="shot" aria-label="Open Ajova carousel · 2 · Nails"><img loading="lazy" src="img/g17.jpg" alt="Ajova carousel · 2 · Nails"></button><button class="shot" aria-label="Open Ajova carousel · 3 · Lashes"><img loading="lazy" src="img/g18.jpg" alt="Ajova carousel · 3 · Lashes"></button><button class="shot" aria-label="Open Ajova carousel · 4 · Skin & adornment"><img loading="lazy" src="img/g19.jpg" alt="Ajova carousel · 4 · Skin & adornment"></button><button class="shot" aria-label="Open Ajova carousel · 5 · Book your ritual"><img loading="lazy" src="img/g20.jpg" alt="Ajova carousel · 5 · Book your ritual"></button><button class="shot" aria-label="Open Ajova story · 1 · Studio welcome"><img loading="lazy" src="img/g21.jpg" alt="Ajova story · 1 · Studio welcome"></button><button class="shot" aria-label="Open Ajova story · 2 · Nails"><img loading="lazy" src="img/g22.jpg" alt="Ajova story · 2 · Nails"></button><button class="shot" aria-label="Open Ajova story · 3 · Lashes"><img loading="lazy" src="img/g23.jpg" alt="Ajova story · 3 · Lashes"></button><button class="shot" aria-label="Open Ajova story · 4 · Skin & adornment"><img loading="lazy" src="img/g24.jpg" alt="Ajova story · 4 · Skin & adornment"></button><button class="shot" aria-label="Open Ajova story · 5 · Booking"><img loading="lazy" src="img/g25.jpg" alt="Ajova story · 5 · Booking"></button></div></section>
+<dialog id="big" aria-label="Full size image"><button class="btn" id="x">Close</button><img alt=""></dialog>
+<section id="visit" style="background:var(--card)"><h2>Find your Ajova</h2><div id="dirs"></div></section>
+<div id="bar"><span id="count" aria-live="polite"></span><a class="btn fill" id="go" href="#services">Choose services</a></div>
+<footer class="dark"><span class="logo">AJOVA</span><p>Beauty, in every detail.</p></footer>
+<script>
+// Edit branch details here. "map" accepts an address or "lat,lng" (use exact pins).
+const PHONE='254184604177',OPEN=8.5,CLOSE=21;
+const B=[
+{n:'Ajova Barber',s:'Barber shop',at:'Mwananchi Rd',img:'',map:'Mwananchi Road, Syokimau, Kenya',g:['barber']},
+{n:'Ajova Salon',s:'Salon',at:'Mwananchi Rd, Syokimau',img:'lashes',map:'Mwananchi Road, Syokimau, Kenya',g:['salon']},
+{n:'Ajova Studio',s:'Everything, plus nail art and tattoos',at:'Katani Rd, Syokimau',img:'nails',map:'Katani Road, Syokimau, Kenya',g:['nails','eyes','ink','self','salon','barber']}];
+const G={nails:['Nails and extensions','nails',['Manicure','Pedicure','Acrylic','Gumgel','Nail art']],
+eyes:['Lashes and brows','lashes',['Eyelash extensions','Lash refill','Eyebrow microshading']],
+ink:['Skin and body art','ink',['Skincare facial','Temporary tattoo','Permanent tattoo']],
+self:['Piercings and dreadlocks','locs',['Body piercing','Ear piercing','Dreadlocks']],
+salon:['Hair salon',null,['Wash and blow-dry','Braiding','Hair treatment','Styling']],
+barber:['Barber',null,['Haircut','Beard trim','Shave','Line-up']]};
+const $=i=>document.getElementById(i),picks=new Set(),looks=new Set();let cur=2;
+// Placeholder looks: replace with the studio's real work.
+const L=[['Lilac almond set','nails','Nail art'],['Soft lash lift','lashes','Eyelash extensions'],['Botanical sleeve','ink','Permanent tattoo'],['Long locs','locs','Dreadlocks'],['Fresh glow','skin','Skincare facial']];
+const now=()=>new Date(new Date().toLocaleString('en-US',{timeZone:'Africa/Nairobi'}));
+const iso=d=>[d.getFullYear(),d.getMonth()+1,d.getDate()].map(x=>String(x).padStart(2,'0')).join('-');
+function render(){
+const b=B[cur];
+[...$('doors').children].forEach((e,i)=>e.setAttribute('aria-pressed',i==cur));
+$('bname').textContent=b.n;
+const h=now().getHours()+now().getMinutes()/60;
+$('status').textContent=(h>=OPEN&&h<CLOSE?'Open now until 9.00 pm':'Closed now, opens 8.30 am')+' · '+b.at;
+$('list').innerHTML=b.g.map(k=>{const[t,p,l]=G[k];return `<div class="svc">${p?`<div class="p"><img src="img/${p}.jpg" alt=""></div>`:''}<h3>${t}</h3><div class="chips">${l.map(s=>`<button class="chip" aria-pressed="${picks.has(s)}">${s}</button>`).join('')}</div></div>`}).join('');
+sync()}
+function sync(){
+[...$('gallery').children].forEach((e,i)=>e.setAttribute('aria-pressed',looks.has(L[i][0])));
+const n=picks.size;$('count').textContent=n?n+(n>1?' services':' service')+' picked':B[cur].n;
+$('go').textContent=n?'Book visit':'Choose services';$('go').href=n?'#tray':'#services';
+$('picked').textContent=picks.size?[...picks].join(', '):'No services picked yet.';
+document.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',picks.has(c.textContent)));
+const msg=`Hello Ajova, I'd like to book.\nBranch: ${B[cur].n}, ${B[cur].at}\nServices: ${[...picks].join(', ')}${looks.size?'\\nStyle: '+[...looks].join(', '):''}\nName: ${$('name').value}\nWhen: ${$('date').value} ${$('time').value}`;
+$('send').href=`https://wa.me/${PHONE}?text=${encodeURIComponent(msg)}`}
+B.forEach((b,i)=>{const e=document.createElement('button');e.className='door';e.innerHTML=`${b.img?`<img src="img/${b.img}.jpg" alt="">`:'<i class="stamp" aria-hidden="true">A</i>'}<span><b>${b.n}</b>${b.s}</span>`;e.onclick=()=>{if(cur!=i){picks.clear();looks.clear()}cur=i;render()};$('doors').append(e)});
+$('dirs').innerHTML=B.map(b=>`<div class="row"><div><h3>${b.n}</h3>${b.s} · ${b.at}<br>8.30 am to 9.00 pm</div><a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(b.map)}">Get directions</a></div>`).join('');
+$('list').onclick=e=>{if(!e.target.matches('.chip'))return;const s=e.target.textContent;if(picks.delete(s))L.forEach(l=>{if(l[2]==s)looks.delete(l[0])});else picks.add(s);sync()};
+for(let m=510;m<=1200;m+=30){$('time').add(new Option(String(m/60|0).padStart(2,'0')+':'+String(m%60).padStart(2,'0')))}
+$('date').min=$('date').value=iso(now());
+['name','date','time'].forEach(i=>$(i).oninput=sync);
+$('send').onclick=e=>{const d=$('date').value,t=$('time').value,n=now();
+let m=!picks.size?'Pick at least one service.':!$('name').value.trim()?'Add your name.':!d||d<iso(n)?'Choose today or a later date.':d==iso(n)&&t<=n.toTimeString().slice(0,5)?'Choose a later time.':'';
+$('err').textContent=m;if(m)e.preventDefault()};
+L.forEach(([name,img,svc])=>{const e=document.createElement('button');e.className='look';e.innerHTML=`<img src="img/${img}.jpg" alt="">${name}`;
+e.onclick=()=>{if(looks.delete(name))picks.delete(svc);else{looks.add(name);picks.add(svc);cur=2}render()};$('gallery').append(e)});
+new IntersectionObserver(([x])=>$('bar').hidden=x.isIntersecting).observe($('tray'));
+$('trio').onclick=()=>{cur=2;['Manicure','Pedicure','Lash refill'].forEach(s=>picks.add(s));render();$('tray').scrollIntoView()};
+render();
+document.querySelectorAll('.shot').forEach(b=>b.onclick=()=>{const i=$('big').querySelector('img'),t=b.firstChild;i.src=t.src;i.alt=t.alt;$('big').showModal();$('big').scrollTop=0});
+$('x').onclick=()=>$('big').close();
+</script></body></html>
