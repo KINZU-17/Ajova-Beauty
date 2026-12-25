@@ -1,6 +1,6 @@
 # Ajova Beauty Server
 
-Backend REST API for **Ajova Beauty Studio** (pure ESM Node.js + Express, zero native compile dependencies).
+Python/Flask REST API for **Ajova Beauty Studio**.
 
 ## Quick Start
 
@@ -8,8 +8,8 @@ Backend REST API for **Ajova Beauty Studio** (pure ESM Node.js + Express, zero n
 cd Server
 cp .env.example .env
 # Edit ADMIN_API_KEY in .env
-npm install
-npm run dev
+pipenv install
+pipenv run python app.py
 ```
 
 To connect the frontend (`Client/`), create `Client/.env`:
@@ -39,4 +39,8 @@ Then restart `cd Client && npm run dev`. The booking card automatically enables 
 
 ## Storage
 
-By default, data persists atomically to `Server/data/db.json` (git-ignored) and auto-seeds from `src/data/seed.js`. When ready for production scale, swap `src/store.js` for PostgreSQL, SQLite, or Supabase without touching any route handlers.
+By default, data persists atomically to `Server/data/db.json` (git-ignored) and auto-seeds from `seed.py`. For production, replace `store.py`'s JSON persistence with a database.
+
+## Integrations
+
+M-Pesa and reminder provider modules are present as configuration-aware scaffolds; provider request implementations must be completed with the correct Daraja/Africa's Talking/WhatsApp credentials and APIs.

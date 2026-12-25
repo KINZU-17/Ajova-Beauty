@@ -1,0 +1,27 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ajova
+      POSTGRES_USER: ajova
+      POSTGRES_PASSWORD: ajova
+    ports:
+      - "5432:5432"
+    volumes:
+      - ajova_postgres:/var/lib/postgresql/data
+
+  server:
+    build:
+      context: ./Server
+    environment:
+      DATABASE_URL: postgresql://ajova:ajova@postgres:5432/ajova
+      CORS_ORIGIN: http://localhost:5173
+      ADMIN_API_KEY: change-this-to-a-long-random-secret
+    ports:
+      - "4000:4000"
+    depends_on:
+      - postgres
+
+volumes:
+  ajova_postgres:

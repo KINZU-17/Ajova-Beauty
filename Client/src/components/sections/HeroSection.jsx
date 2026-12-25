@@ -1,4 +1,4 @@
-import { Check, Clock, MapPin, MessageCircle, Phone } from "lucide-react";
+import { Clock, MapPin, MessageCircle, Phone } from "lucide-react";
 import { BRANCHES, HOURS_LABEL, MWANANCHI_PHONE, STUDIO_PHONE } from "../../data/branches.js";
 
 export function HeroSection({ branch, branchId, open, onSelectBranch }) {
@@ -89,45 +89,68 @@ export function HeroSection({ branch, branchId, open, onSelectBranch }) {
             Selecting a door filters the menu & booking line
           </p>
         </div>
-        <div className="grid gap-4 md:grid-cols-3">
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {BRANCHES.map((item) => {
             const selected = item.id === branchId;
             return (
-              <button
+              <article
                 key={item.id}
-                type="button"
-                aria-pressed={selected}
-                onClick={() => onSelectBranch(item.id)}
-                className={`group relative flex min-h-72 flex-col justify-end overflow-hidden door-arch border text-left md:min-h-[26rem] ${
+                onMouseMove={(event) => {
+                  const rect = event.currentTarget.getBoundingClientRect();
+                  const x = (event.clientX - rect.left) / rect.width - 0.5;
+                  const y = (event.clientY - rect.top) / rect.height - 0.5;
+                  event.currentTarget.style.setProperty("--door-tilt-x", `${y * -3}deg`);
+                  event.currentTarget.style.setProperty("--door-tilt-y", `${x * 4}deg`);
+                }}
+                onMouseLeaveCapture={(event) => {
+                  event.currentTarget.style.setProperty("--door-tilt-x", "0deg");
+                  event.currentTarget.style.setProperty("--door-tilt-y", "0deg");
+                }}
+                className={`glass-door-card door-arch group relative min-h-[26rem] overflow-hidden border ${
                   selected
                     ? "border-amethyst-bright shadow-[0_0_0_2px_oklch(80%_0.095_305/75%),0_20px_50px_oklch(40%_0.14_306/35%)]"
                     : "border-white/20 hover:border-amethyst/60"
-                }`}
+                } ${selected ? "is-selected" : ""}`}
               >
-                <img
-                  src={item.image}
-                  alt={item.imageAlt}
-                  className={`absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.04] ${item.imageClass || "object-center"}`}
-                />
-                <span className="glass-pill-dark absolute top-4 right-4 inline-flex items-center gap-1 rounded-full px-3 py-1 text-[11px] font-medium tracking-wide text-pearl">
-                  {selected ? (
-                    <>
-                      <Check className="h-3 w-3 text-amethyst-bright" aria-hidden="true" />
-                      Active
-                    </>
-                  ) : (
-                    item.phone.display
-                  )}
-                </span>
-                <span className="glass-door-panel relative px-5 pt-5 pb-5">
-                  <span className="block font-display text-3xl text-pearl">{item.name}</span>
-                  <span className="mt-0.5 block text-sm text-pearl/85">{item.kind}</span>
-                  <span className="mt-2 flex items-center justify-between gap-2 text-[11px] tracking-[0.14em] text-amethyst-bright uppercase">
-                    <span>{item.street}</span>
-                    <span className="text-pearl/75">{item.phone.display}</span>
+                <button
+                  type="button"
+                  aria-pressed={selected}
+                  onClick={() => onSelectBranch(item.id)}
+                  className="glass-door-button absolute inset-0 flex w-full flex-col justify-end overflow-hidden text-left"
+                >
+                  <img
+                    src={item.image}
+                    alt={item.imageAlt}
+                    className={`absolute inset-0 h-full w-full object-cover ${item.imageClass || "object-center"}`}
+                  />
+                  <span className="glass-door-leaf" aria-hidden="true">
+                    <span className="glass-door-mark">A</span>
+                    <span className="glass-door-handle" />
                   </span>
-                </span>
-              </button>
+                  <span className="glass-door-panel relative z-[1] w-full px-5 pt-5 pb-5">
+                    <span className="block font-display text-3xl text-pearl">{item.name}</span>
+                    <span className="mt-0.5 block text-sm text-pearl/85">{item.kind}</span>
+                    {selected ? (
+                      <span className="glass-door-selected mt-3 inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[10px] tracking-[0.14em] uppercase">
+                        Selected
+                      </span>
+                    ) : null}
+                    <span className="mt-2 flex items-center justify-between gap-2 text-[11px] tracking-[0.14em] text-amethyst-bright uppercase">
+                      <span>{item.street}</span>
+                      <span className="text-pearl/75">{item.phone.display}</span>
+                    </span>
+                  </span>
+                </button>
+                {selected ? (
+                  <a
+                    href="#services"
+                    onClick={() => document.getElementById("services")?.scrollIntoView({ behavior: "smooth" })}
+                    className="glass-door-action absolute right-5 bottom-5 left-5 z-[5] inline-flex justify-center rounded-full px-4 py-2 text-xs font-medium"
+                  >
+                    Explore {item.name.replace("Ajova ", "")} services
+                  </a>
+                ) : null}
+              </article>
             );
           })}
         </div>

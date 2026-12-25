@@ -16,6 +16,10 @@ npm run build
 npm run preview
 ```
 
+## Door selector
+
+The original branch cards remain in place. Each card uses a glassmorphic 3D door leaf that opens on hover, keyboard focus, or tap and updates the active branch.
+
 ## Branch Details Configured
 
 | Branch           | Location               | Coordinates              | Phone / WhatsApp                 |

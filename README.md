@@ -106,7 +106,7 @@ Ajova's visual language pairs editorial luxury typography with modern frosted **
 | Build tool | **Vite 6** |
 | Styling | **Tailwind CSS v4** (`@tailwindcss/vite`) |
 | Icons | **Lucide React** |
-| Backend | `Server/` (planned next phase) |
+| Backend | Python / Flask REST API (`Server/`) |
 
 ```text
 Ajova-Beauty/
@@ -151,17 +151,16 @@ Ajova-Beauty/
 │       └── lib/
 │           ├── ajova.js            # Branches, pins, phones, services, FAQs & helpers
 │           └── api.js              # Optional backend client (VITE_API_URL)
-├── Server/                         # Node.js + Express REST API (bookings, slots, admin, M-Pesa & reminders)
+├── Server/                         # Python/Flask REST API (bookings, slots, admin, M-Pesa & reminders)
 │   ├── README.md
 │   ├── .env.example
-│   ├── package.json
-│   └── src/
-│       ├── index.js                # Express routes & auth middleware
-│       ├── store.js                # Atomic JSON persistence (swappable to SQL/Postgres)
-│       ├── data/seed.js            # Branches, services & hours seed
-│       └── integrations/
-│           ├── mpesa.js            # M-Pesa Daraja STK Push scaffold
-│           └── reminders.js        # Africa's Talking SMS & WhatsApp Cloud scaffold
+│   ├── Pipfile
+│   ├── app.py                     # Flask routes & auth middleware
+│   ├── store.py                   # Atomic JSON persistence (swappable to SQL/Postgres)
+│   ├── seed.py                    # Branches, services & hours seed
+│   └── integrations/
+│       ├── mpesa.py               # M-Pesa Daraja STK Push scaffold
+│       └── reminders.py           # Africa's Talking SMS & WhatsApp Cloud scaffold
 ├── ajova-beauty-react-jsx.zip      # Ready-to-share standalone archive matching Client/
 ├── LICENSE                         # MIT License
 ├── workflow.md                     # Branch workflow (main / Dev)
