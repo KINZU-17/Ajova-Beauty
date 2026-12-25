@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useLocation } from "react-router-dom";
 import { BRANCH_BY_ID } from "../data/branches.js";
 import { SERVICE_BY_ID, TRIO_SERVICE_IDS, groupsFor } from "../data/services.js";
 import { GALLERY, LOOK_BY_ID } from "../data/gallery.js";
@@ -26,6 +27,7 @@ import { BookingCard } from "../components/booking/BookingCard.jsx";
 import { LightboxDialog } from "../components/common/LightboxDialog.jsx";
 
 export function HomePage() {
+  const location = useLocation();
   const draft = useBookingDraft();
   const { branchId, picks, looks, name, artist, note, date, time, banner, clock } = draft;
   const { serviceOverrides, bookedTimes, setBookedTimes, hasApi } = useBackendSync(branchId, date);
@@ -40,6 +42,14 @@ export function HomePage() {
   const [submitting, setSubmitting] = useState(false);
   const [confirmation, setConfirmation] = useState(null);
   const trayRef = useRef(null);
+
+  useEffect(() => {
+    if (!location.hash) return;
+    const frame = window.requestAnimationFrame(() => {
+      document.querySelector(location.hash)?.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+    return () => window.cancelAnimationFrame(frame);
+  }, [location.hash]);
 
   const branch = BRANCH_BY_ID[branchId];
   const groups = groupsFor(branchId, serviceOverrides);

@@ -65,7 +65,7 @@ export function HeroSection({ branch, branchId, open, onSelectBranch }) {
               fetchPriority="high"
             />
             <figcaption className="px-1.5 pt-2.5 pb-1 text-[11px] tracking-[0.16em] text-amethyst-bright uppercase">
-              01 / The beauty edit
+              beauty in every detail
             </figcaption>
           </figure>
           <figure className="mt-8 overflow-hidden rounded-2xl border border-white/15 bg-white/5 p-1.5 backdrop-blur-md">
@@ -76,7 +76,7 @@ export function HeroSection({ branch, branchId, open, onSelectBranch }) {
               fetchPriority="high"
             />
             <figcaption className="px-1.5 pt-2.5 pb-1 text-[11px] tracking-[0.16em] text-amethyst-bright uppercase">
-              02 / The barber edit
+              confidence in every cut
             </figcaption>
           </figure>
         </div>

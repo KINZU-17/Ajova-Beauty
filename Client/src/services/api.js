@@ -17,15 +17,34 @@ async function request(path, options = {}) {
 }
 
 export function fetchServices(branch) {
+  if (!API_BASE) {
+    return Promise.resolve({ groups: [], mock: true });
+  }
   const qs = branch ? `?branch=${encodeURIComponent(branch)}` : "";
   return request(`/api/services${qs}`);
 }
 
 export function fetchSlots(branch, date) {
+  if (!API_BASE) {
+    return Promise.resolve({ branchId: branch, date, bookedTimes: [], mock: true });
+  }
   return request(`/api/slots?branch=${encodeURIComponent(branch)}&date=${encodeURIComponent(date)}`);
 }
 
 export function createBooking(payload) {
+  if (!API_BASE) {
+    return Promise.resolve({
+      mock: true,
+      booking: {
+        ref: `AJV-${Math.random().toString(36).slice(2, 6).toUpperCase()}`,
+        name: payload.name,
+        branchId: payload.branchId,
+        date: payload.date,
+        time: payload.time,
+        status: "pending",
+      },
+    });
+  }
   return request("/api/bookings", {
     method: "POST",
     body: JSON.stringify(payload),

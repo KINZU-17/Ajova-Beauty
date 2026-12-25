@@ -20,6 +20,10 @@ npm run preview
 
 The original branch cards remain in place. Each card uses a glassmorphic 3D door leaf that opens on hover, keyboard focus, or tap and updates the active branch.
 
+## Routes and PWA
+
+The frontend uses React routes for `/`, `/book`, `/services`, `/lookbook`, `/visit`, and `/admin/*`. Legacy `#admin` links redirect to `/admin`. Production builds register `/sw.js` and include `manifest.webmanifest`; static hosts must rewrite unknown routes to `index.html`.
+
 ## Branch Details Configured
 
 | Branch           | Location               | Coordinates              | Phone / WhatsApp                 |
